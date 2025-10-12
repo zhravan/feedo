@@ -148,14 +148,18 @@ function SignInContent() {
                 </div>
               </div>
 
-              <form action="/api/auth/signin/email" method="POST">
-                <input type="hidden" name="email" value="demo@feedo.app" />
-                <input type="hidden" name="callbackUrl" value={callbackUrl} />
-                <Button type="submit" variant="outline" className="w-full h-12">
-                  <Icon name="Eye" size={20} className="mr-2" />
-                  Try Demo Account
-                </Button>
-              </form>
+              <Button 
+                type="button" 
+                variant="outline" 
+                className="w-full h-12"
+                onClick={() => {
+                  setEmail("demo@feedo.app");
+                  handleSubmit(new Event('submit') as any);
+                }}
+              >
+                <Icon name="Eye" size={20} className="mr-2" />
+                Try Demo Account
+              </Button>
               
               <div className="text-center">
                 <Link href="/auth/forgot-password" className="text-sm text-muted-foreground hover:text-primary underline">

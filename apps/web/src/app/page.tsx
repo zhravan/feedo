@@ -55,13 +55,12 @@ export default async function LandingPage() {
                 Start Reading Free
               </Button>
             </Link>
-            <form action="/api/auth/signin/email" method="POST">
-              <input type="hidden" name="email" value="demo@feedo.app" />
-              <Button type="submit" size="lg" variant="outline" className="w-full sm:w-auto">
+            <Link href="/auth/signin?email=demo@feedo.app">
+              <Button size="lg" variant="outline" className="w-full sm:w-auto">
                 <Icon name="Eye" size={20} className="mr-2" />
                 Try Demo
               </Button>
-            </form>
+            </Link>
           </div>
           
           <p className="text-sm text-muted-foreground">
