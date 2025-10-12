@@ -124,7 +124,7 @@ importers:
   packages/db:
     dependencies:
       '@prisma/client':
-        specifier: ^5.19.0
+        specifier: ^5.22.0
         version: 5.22.0(prisma@5.22.0)
     devDependencies:
       '@biomejs/biome':
@@ -134,7 +134,7 @@ importers:
         specifier: ^20.14.15
         version: 20.19.21
       prisma:
-        specifier: ^5.19.0
+        specifier: ^5.22.0
         version: 5.22.0
       tsx:
         specifier: ^4.17.0
