@@ -1,7 +1,6 @@
 "use client";
 
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@feedo/ui";
-import { Icon } from "@feedo/ui";
+import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Icon } from "@feedo/ui";
 import { useState } from "react";
 
 export default function SignInPage() {
