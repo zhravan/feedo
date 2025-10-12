@@ -107,7 +107,6 @@ export default function ArticlePage({ params }: { params: { id: string } }) {
           )}
 
           {sanitizedHtml ? (
-            // biome-ignore lint/security/noDangerouslySetInnerHtml: Content is sanitized with DOMPurify
             <div
               className="prose prose-gray dark:prose-invert max-w-none"
               dangerouslySetInnerHTML={{ __html: sanitizedHtml }}
