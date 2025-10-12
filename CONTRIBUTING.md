@@ -10,7 +10,7 @@ Thank you for your interest in contributing to Feedo!
 2. Clone your fork locally:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/feedo.git
+git clone https://github.com/zhravan/feedo.git
 cd feedo
 ```
 
@@ -69,7 +69,7 @@ First, fork the repository on GitHub, then clone your fork:
 
 ```bash
 # Fork at https://github.com/yourusername/feedo
-git clone https://github.com/YOUR_USERNAME/feedo.git
+git clone https://github.com/zhravan/feedo.git
 cd feedo
 ```
 
