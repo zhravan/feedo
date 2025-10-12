@@ -207,6 +207,7 @@ poetry add package-name        # Add dependency
 
 ```bash
 cd packages/db
+pnpm prisma generate           # Generate Prisma Client
 pnpm prisma migrate dev        # Create migration
 pnpm prisma db push            # Push without migration
 pnpm prisma studio             # Open studio
