@@ -33,7 +33,7 @@ export async function buildSearchIndex(): Promise<void> {
       imageUrl: article.imageUrl,
       publishedAt: article.publishedAt,
       feedId: article.feedId,
-    }));
+    })) as unknown as LocalArticle[];
 
   index.removeAll();
   index.addAll(documentsToIndex);
@@ -55,7 +55,7 @@ export async function addToSearchIndex(article: LocalArticle): Promise<void> {
     imageUrl: article.imageUrl,
     publishedAt: article.publishedAt,
     feedId: article.feedId,
-  });
+  } as unknown as LocalArticle);
 }
 
 export async function removeFromSearchIndex(articleId: string): Promise<void> {
@@ -70,15 +70,19 @@ export async function updateSearchIndex(article: LocalArticle): Promise<void> {
 
 export function searchArticles(query: string, options?: { feedId?: string; limit?: number }) {
   const index = getSearchIndex();
-  const results = index.search(query, {
-    ...(options?.limit && { limit: options.limit }),
-  });
+  const results = index.search(query);
+
+  let filteredResults = results;
 
   if (options?.feedId) {
-    return results.filter((result) => result.feedId === options.feedId);
+    filteredResults = results.filter((result: any) => result.feedId === options.feedId);
   }
 
-  return results;
+  if (options?.limit) {
+    filteredResults = filteredResults.slice(0, options.limit);
+  }
+
+  return filteredResults;
 }
 
 export async function initializeSearch(): Promise<void> {

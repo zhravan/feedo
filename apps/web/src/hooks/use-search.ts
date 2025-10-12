@@ -37,7 +37,7 @@ export function useSearch() {
       setIsSearching(true);
       try {
         const searchResults = searchArticles(searchQuery, options);
-        setResults(searchResults as SearchResult[]);
+        setResults(searchResults as any);
       } catch (error) {
         console.error("Search error:", error);
         setResults([]);

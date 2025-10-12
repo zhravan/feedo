@@ -44,12 +44,14 @@ export const authConfig = {
   },
   events: {
     async createUser({ user }) {
-      await prisma.device.create({
-        data: {
-          userId: user.id,
-          name: "Web Browser",
-        },
-      });
+      if (user.id) {
+        await prisma.device.create({
+          data: {
+            userId: user.id,
+            name: "Web Browser",
+          },
+        });
+      }
     },
   },
 } satisfies NextAuthConfig;

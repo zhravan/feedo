@@ -132,7 +132,7 @@ export function startBackgroundSync(): void {
   if (typeof window !== "undefined" && "serviceWorker" in navigator) {
     navigator.serviceWorker.ready.then((registration) => {
       if ("sync" in registration) {
-        registration.sync.register("feed-sync");
+        (registration as any).sync.register("feed-sync");
       }
     });
   }
