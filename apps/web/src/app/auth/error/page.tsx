@@ -2,12 +2,13 @@ import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } fro
 import { Icon } from "@feedo/ui";
 import Link from "next/link";
 
-export default function ErrorPage({
+export default async function ErrorPage({
   searchParams,
 }: {
-  searchParams: { error?: string };
+  searchParams: Promise<{ error?: string }>;
 }) {
-  const error = searchParams.error || "An error occurred";
+  const params = await searchParams;
+  const error = params.error || "An error occurred";
 
   return (
     <div className="flex min-h-screen items-center justify-center p-4">
