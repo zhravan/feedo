@@ -2,9 +2,27 @@
 
 Thank you for your interest in contributing to Feedo!
 
+## Getting Started
+
+### Fork and Clone
+
+1. Fork the repository on GitHub by clicking the "Fork" button
+2. Clone your fork locally:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/feedo.git
+cd feedo
+```
+
+3. Add the original repository as upstream:
+
+```bash
+git remote add upstream https://github.com/yourusername/feedo.git
+```
+
 ## Development Setup
 
-See README.md for initial setup instructions.
+See README.md for complete setup instructions.
 
 ## Code Style
 
@@ -45,11 +63,61 @@ Types:
 
 ## Pull Requests
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Run tests and linting
-5. Submit PR with description
+### 1. Fork and Clone
+
+First, fork the repository on GitHub, then clone your fork:
+
+```bash
+# Fork at https://github.com/yourusername/feedo
+git clone https://github.com/YOUR_USERNAME/feedo.git
+cd feedo
+```
+
+### 2. Set Up Development Environment
+
+Follow the setup instructions in the main README.md.
+
+### 3. Create a Feature Branch
+
+```bash
+git checkout -b feature/your-feature-name
+```
+
+### 4. Make Your Changes
+
+- Write code following our style guide
+- Add tests if applicable
+- Update documentation as needed
+
+### 5. Run Tests and Linting
+
+```bash
+pnpm lint
+pnpm typecheck
+pnpm test
+```
+
+### 6. Commit Your Changes
+
+Use Conventional Commits format:
+
+```bash
+git add .
+git commit -m "feat: add your feature description"
+```
+
+### 7. Push to Your Fork
+
+```bash
+git push origin feature/your-feature-name
+```
+
+### 8. Submit Pull Request
+
+- Go to the original repository
+- Click "New Pull Request"
+- Select your fork and branch
+- Fill in the PR template with details about your changes
 
 ## Testing
 
