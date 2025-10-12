@@ -1,5 +1,6 @@
-import { Card, CardDescription, CardHeader, CardTitle } from "@feedo/ui";
-import { Icon } from "@feedo/ui";
+"use client";
+
+import { Card, CardDescription, CardHeader, CardTitle, Icon } from "@feedo/ui";
 
 export default function VerifyPage() {
   return (

@@ -1,13 +1,15 @@
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@feedo/ui";
-import { Icon } from "@feedo/ui";
-import Link from "next/link";
+"use client";
 
-export default async function ErrorPage({
+import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Icon } from "@feedo/ui";
+import Link from "next/link";
+import { use } from "react";
+
+export default function ErrorPage({
   searchParams,
 }: {
   searchParams: Promise<{ error?: string }>;
 }) {
-  const params = await searchParams;
+  const params = use(searchParams);
   const error = params.error || "An error occurred";
 
   return (
