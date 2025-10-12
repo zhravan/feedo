@@ -26,7 +26,7 @@ Offline-first RSS reader with AI summaries.
 
 ```bash
 # Fork repo at https://github.com/yourusername/feedo
-git clone https://github.com/YOUR_USERNAME/feedo.git
+git clone https://github.com/zhravan/feedo.git
 cd feedo
 make setup
 ```
