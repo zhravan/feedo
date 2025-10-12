@@ -1,4 +1,5 @@
 import { SessionProvider } from "@/components/auth/session-provider";
+import { PWAProvider } from "@/components/providers/pwa-provider";
 import { QueryProvider } from "@/components/providers/query-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import type { Metadata, Viewport } from "next";
@@ -33,11 +34,13 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <SessionProvider>
-          <ThemeProvider>
-            <QueryProvider>{children}</QueryProvider>
-          </ThemeProvider>
-        </SessionProvider>
+        <PWAProvider>
+          <SessionProvider>
+            <ThemeProvider>
+              <QueryProvider>{children}</QueryProvider>
+            </ThemeProvider>
+          </SessionProvider>
+        </PWAProvider>
       </body>
     </html>
   );
