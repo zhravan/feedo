@@ -47,7 +47,8 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Generate Prisma Client
-        run: pnpm -C packages/db prisma generate
+        working-directory: packages/db
+        run: pnpm prisma generate
 
       - name: Type check
         run: pnpm typecheck
@@ -71,7 +72,8 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Generate Prisma Client
-        run: pnpm -C packages/db prisma generate
+        working-directory: packages/db
+        run: pnpm prisma generate
 
       - name: Build
         run: pnpm build
@@ -86,13 +88,16 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Install Poetry
+        run: |
+          curl -sSL https://install.python-poetry.org | python3 -
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
+
       - name: Install dependencies
         working-directory: apps/worker
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+        run: poetry install --no-root
 
       - name: Test
         working-directory: apps/worker
-        run: python -c "import main; print('Worker OK')"
+        run: poetry run python -c "import main; print('Worker OK')"
 
