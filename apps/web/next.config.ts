@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   reactStrictMode: true,
   transpilePackages: ["@feedo/ui", "@feedo/core", "@feedo/db"],
+  output: "standalone",
   
   experimental: {
     optimizePackageImports: ["@phosphor-icons/react"],
