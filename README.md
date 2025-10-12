@@ -1,6 +1,6 @@
 # Feedo
 
-Production-grade, offline-first RSS reader with AI summaries.
+Offline-first RSS reader with AI summaries.
 
 ## Features
 
@@ -40,6 +40,7 @@ make dev
 ```
 
 Then in separate terminals:
+
 ```bash
 # Terminal 1 - Worker
 cd apps/worker && poetry run python main.py
@@ -48,7 +49,7 @@ cd apps/worker && poetry run python main.py
 cd apps/web && pnpm dev
 ```
 
-Access at http://localhost:3000
+Access at <http://localhost:3000>
 
 ### Production
 
@@ -56,7 +57,7 @@ Access at http://localhost:3000
 make prod
 ```
 
-Everything runs in Docker. Access at http://localhost:3000
+Everything runs in Docker. Access at <http://localhost:3000>
 
 ## Commands
 
