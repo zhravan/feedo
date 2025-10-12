@@ -33,6 +33,11 @@
       "trailingCommas": "es5"
     }
   },
+  "files": {
+    "ignore": [
+      "packages/db/src/generated/**"
+    ]
+  },
   "json": {
     "formatter": {
       "indentWidth": 2
