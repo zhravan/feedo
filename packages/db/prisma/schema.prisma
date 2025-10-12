@@ -9,14 +9,33 @@ datasource db {
 }
 
 model User {
-  id        String    @id @default(cuid())
-  email     String    @unique
-  createdAt DateTime  @default(now())
-  folders   Folder[]
-  feeds     Feed[]
-  articles  Article[]
-  rules     Rule[]
-  devices   Device[]
+  id            String              @id @default(cuid())
+  email         String              @unique
+  name          String?
+  avatar        String?
+  bio           String?
+  preferences   Json?
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+  folders       Folder[]
+  feeds         Feed[]
+  articles      Article[]
+  rules         Rule[]
+  devices       Device[]
+  resetTokens   PasswordResetToken[]
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([token, expiresAt])
 }
 
 model Folder {

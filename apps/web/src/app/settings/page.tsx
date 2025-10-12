@@ -17,9 +17,11 @@ import {
 import { signOut } from "next-auth/react";
 import Link from "next/link";
 import { useState } from "react";
+import { ProfileSettings } from "@/components/settings/profile-settings";
+import { DeleteAccount } from "@/components/settings/delete-account";
 
 export default function SettingsPage() {
-  const [activeTab, setActiveTab] = useState("ai");
+  const [activeTab, setActiveTab] = useState("profile");
   const [theme, setTheme] = useState("dark");
   const [aiProvider, setAiProvider] = useState<"local" | "api">("local");
   const [telemetryEnabled, setTelemetryEnabled] = useState(false);
@@ -49,6 +51,14 @@ export default function SettingsPage() {
         <div className="mx-auto max-w-4xl p-4">
           <Tabs value={activeTab} onValueChange={setActiveTab}>
             <TabsList className="w-full justify-start">
+              <TabsTrigger value="profile" active={activeTab === "profile"}>
+                <Icon name="User" size={16} className="mr-2" />
+                Profile
+              </TabsTrigger>
+              <TabsTrigger value="account" active={activeTab === "account"}>
+                <Icon name="UserCircle" size={16} className="mr-2" />
+                Account
+              </TabsTrigger>
               <TabsTrigger value="ai" active={activeTab === "ai"}>
                 <Icon name="Sparkle" size={16} className="mr-2" />
                 AI
@@ -70,6 +80,14 @@ export default function SettingsPage() {
                 General
               </TabsTrigger>
             </TabsList>
+
+            <TabsContent value="profile" className="space-y-4 mt-6">
+              <ProfileSettings />
+            </TabsContent>
+
+            <TabsContent value="account" className="space-y-4 mt-6">
+              <DeleteAccount />
+            </TabsContent>
 
             <TabsContent value="ai" className="space-y-4 mt-6">
               <Card>
