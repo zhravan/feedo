@@ -19,4 +19,9 @@ coverage.xml
 *.log
 .env
 .venv
+.git
+.gitignore
+README.md
+.vscode
+.idea
 
