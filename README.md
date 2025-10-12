@@ -54,28 +54,31 @@ A production-grade, offline-first RSS reader with AI-powered summaries, privacy-
 This is the easiest way to get started. Everything runs in Docker.
 
 ```bash
-# 1. Clone repository
-git clone https://github.com/yourusername/feedo.git
+# 1. Fork the repository
+# Go to https://github.com/yourusername/feedo and click "Fork"
+
+# 2. Clone your fork
+git clone https://github.com/YOUR_USERNAME/feedo.git
 cd feedo
 
-# 2. Configure environment
+# 3. Configure environment
 cd infra
 cp .env.example .env
 # Edit .env with your SMTP settings for email magic links
 
-# 3. Start all services
+# 4. Start all services
 docker-compose up -d
 
-# 4. Wait for services to be ready (check logs)
+# 5. Wait for services to be ready (check logs)
 docker-compose logs -f
 
-# 5. Run database migrations
+# 6. Run database migrations
 docker-compose exec web sh -c "cd packages/db && npx prisma migrate deploy"
 
-# 6. Optional: Seed demo data
+# 7. Optional: Seed demo data
 docker-compose exec web sh -c "cd packages/db && npx prisma db seed"
 
-# 7. Access the app
+# 8. Access the app
 # Web: http://localhost:3000
 # Worker API: http://localhost:8000
 ```
@@ -85,32 +88,35 @@ docker-compose exec web sh -c "cd packages/db && npx prisma db seed"
 For development with hot reload and faster iteration:
 
 ```bash
-# 1. Clone and install
-git clone https://github.com/yourusername/feedo.git
+# 1. Fork the repository
+# Go to https://github.com/yourusername/feedo and click "Fork"
+
+# 2. Clone your fork and install
+git clone https://github.com/YOUR_USERNAME/feedo.git
 cd feedo
 pnpm install
 
-# 2. Start infrastructure only
+# 3. Start infrastructure only
 cd infra
 docker-compose up -d postgres redis meilisearch
 
-# 3. Setup environment
+# 4. Setup environment
 cd ..
 cp .env.example .env
 # Edit .env with your configuration
 
-# 4. Database setup
+# 5. Database setup
 cd packages/db
 pnpm prisma migrate dev
 pnpm db:seed
 
-# 5. Start worker (in one terminal)
+# 6. Start worker (in one terminal)
 cd ../../apps/worker
 poetry install
 poetry run playwright install chromium
 poetry run python main.py
 
-# 6. Start web app (in another terminal)
+# 7. Start web app (in another terminal)
 cd ../../apps/web
 pnpm dev
 ```
