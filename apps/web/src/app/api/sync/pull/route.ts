@@ -94,4 +94,3 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Sync failed" }, { status: 500 });
   }
 }
-

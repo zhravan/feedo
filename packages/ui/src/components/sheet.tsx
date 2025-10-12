@@ -8,7 +8,14 @@ export interface SheetProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
 }
 
-export function Sheet({ open, onClose, side = "right", className, children, ...props }: SheetProps) {
+export function Sheet({
+  open,
+  onClose,
+  side = "right",
+  className,
+  children,
+  ...props
+}: SheetProps) {
   if (!open) return null;
 
   const sideStyles = {
@@ -50,4 +57,3 @@ export function SheetTitle({ className, ...props }: HTMLAttributes<HTMLHeadingEl
 export function SheetContent({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div className={cn("p-6 pt-0", className)} {...props} />;
 }
-

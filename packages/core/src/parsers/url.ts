@@ -45,4 +45,3 @@ export function isSameDomain(url1: string, url2: string): boolean {
   const domain2 = extractDomain(url2);
   return domain1 !== null && domain1 === domain2;
 }
-

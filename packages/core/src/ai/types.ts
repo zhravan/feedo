@@ -22,4 +22,3 @@ export interface AIConfig {
   apiProvider?: "openai" | "anthropic";
   model?: string;
 }
-

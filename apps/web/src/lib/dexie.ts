@@ -136,10 +136,15 @@ export async function deleteFolder(id: string): Promise<void> {
   await db.feeds.where("folderId").equals(id).modify({ folderId: undefined });
 }
 
-export async function addArticle(article: Omit<LocalArticle, "rev" | "updatedAt">): Promise<string> {
+export async function addArticle(
+  article: Omit<LocalArticle, "rev" | "updatedAt">
+): Promise<string> {
   const now = new Date();
-  const existing = await db.articles.where("[feedId+guid]").equals([article.feedId, article.guid]).first();
-  
+  const existing = await db.articles
+    .where("[feedId+guid]")
+    .equals([article.feedId, article.guid])
+    .first();
+
   if (existing) {
     return existing.id;
   }
@@ -173,7 +178,7 @@ export async function toggleArticleStar(id: string): Promise<void> {
 
 export async function getUnreadCount(feedId?: string): Promise<number> {
   let query = db.articles.where("read").equals(0);
-  
+
   if (feedId) {
     query = query.and((article) => article.feedId === feedId);
   }
@@ -206,4 +211,3 @@ export async function getSyncState(key: string): Promise<string | null> {
   const state = await db.syncState.get(key);
   return state?.value ?? null;
 }
-

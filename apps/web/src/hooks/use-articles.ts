@@ -1,14 +1,10 @@
-import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/dexie";
+import { useLiveQuery } from "dexie-react-hooks";
 
 export function useArticles(feedId?: string) {
   return useLiveQuery(async () => {
     if (feedId) {
-      return await db.articles
-        .where("feedId")
-        .equals(feedId)
-        .reverse()
-        .sortBy("publishedAt");
+      return await db.articles.where("feedId").equals(feedId).reverse().sortBy("publishedAt");
     }
     return await db.articles.reverse().sortBy("publishedAt");
   }, [feedId]);
@@ -17,7 +13,7 @@ export function useArticles(feedId?: string) {
 export function useUnreadArticles(feedId?: string) {
   return useLiveQuery(async () => {
     let query = db.articles.where("read").equals(0);
-    
+
     if (feedId) {
       query = query.and((article) => article.feedId === feedId);
     }
@@ -41,7 +37,7 @@ export function useArticle(id: string) {
 export function useUnreadCount(feedId?: string) {
   return useLiveQuery(async () => {
     let query = db.articles.where("read").equals(0);
-    
+
     if (feedId) {
       query = query.and((article) => article.feedId === feedId);
     }
@@ -49,4 +45,3 @@ export function useUnreadCount(feedId?: string) {
     return await query.count();
   }, [feedId]);
 }
-

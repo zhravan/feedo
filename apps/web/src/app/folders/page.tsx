@@ -40,7 +40,9 @@ export default function FoldersPage() {
                     />
                     <div>
                       <h3 className="font-medium">{folder.name}</h3>
-                      <p className="text-sm text-muted-foreground">Position {folder.position + 1}</p>
+                      <p className="text-sm text-muted-foreground">
+                        Position {folder.position + 1}
+                      </p>
                     </div>
                   </div>
                 </Card>
@@ -52,4 +54,3 @@ export default function FoldersPage() {
     </div>
   );
 }
-
