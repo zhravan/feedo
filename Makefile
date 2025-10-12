@@ -14,11 +14,11 @@ setup:
 	@command -v pnpm >/dev/null 2>&1 || (echo "Error: pnpm not found. Install with: npm i -g pnpm" && exit 1)
 	@command -v docker >/dev/null 2>&1 || (echo "Error: docker not found. Install Docker Desktop" && exit 1)
 	@command -v poetry >/dev/null 2>&1 || (curl -sSL https://install.python-poetry.org | python3 -)
-	@test -f .env || (cp .env.sample .env && echo "Created .env")
-	@test -f infra/.env || (cd infra && cp .env.sample .env && echo "Created infra/.env")
-	@test -f apps/web/.env || (cd apps/web && cp .env.sample .env && echo "Created apps/web/.env")
-	@test -f apps/worker/.env || (cd apps/worker && cp .env.sample .env && echo "Created apps/worker/.env")
-	@test -f packages/db/.env || (cd packages/db && cp .env.sample .env && echo "Created packages/db/.env")
+	@test -f .env || (cp .env.example .env && echo "Created .env")
+	@test -f infra/.env || (cd infra && cp .env.example .env && echo "Created infra/.env")
+	@test -f apps/web/.env || (cd apps/web && cp .env.example .env && echo "Created apps/web/.env")
+	@test -f apps/worker/.env || (cd apps/worker && cp .env.example .env && echo "Created apps/worker/.env")
+	@test -f packages/db/.env || (cd packages/db && cp .env.example .env && echo "Created packages/db/.env")
 	@echo "Configure SMTP settings in .env files"
 	pnpm install
 	@echo "✓ Setup complete!"
