@@ -1,5 +1,5 @@
-import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/dexie";
+import { useLiveQuery } from "dexie-react-hooks";
 
 export function useFeeds(folderId?: string) {
   return useLiveQuery(async () => {
@@ -27,4 +27,3 @@ export function useFolder(id: string) {
     return await db.folders.get(id);
   }, [id]);
 }
-

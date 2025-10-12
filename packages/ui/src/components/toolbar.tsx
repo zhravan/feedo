@@ -16,4 +16,3 @@ export function Toolbar({ className, ...props }: ToolbarProps) {
     />
   );
 }
-

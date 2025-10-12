@@ -22,4 +22,3 @@ export default auth((req) => {
 export const config = {
   matcher: ["/((?!_next|static|favicon.ico|icons|manifest.webmanifest|robots.txt).*)"],
 };
-

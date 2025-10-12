@@ -1,6 +1,19 @@
 "use client";
 
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Icon, Tabs, TabsContent, TabsList, TabsTrigger, Toolbar } from "@feedo/ui";
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Icon,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  Toolbar,
+} from "@feedo/ui";
 import { signOut } from "next-auth/react";
 import Link from "next/link";
 import { useState } from "react";
@@ -62,13 +75,11 @@ export default function SettingsPage() {
               <Card>
                 <CardHeader>
                   <CardTitle>AI Summaries</CardTitle>
-                  <CardDescription>
-                    Configure how article summaries are generated
-                  </CardDescription>
+                  <CardDescription>Configure how article summaries are generated</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
-                    <label className="text-sm font-medium">Summary Provider</label>
+                    <div className="text-sm font-medium">Summary Provider</div>
                     <div className="flex gap-2">
                       <Button
                         variant={aiProvider === "local" ? "default" : "outline"}
@@ -115,7 +126,8 @@ export default function SettingsPage() {
                           className="w-full rounded-md border border-input bg-background px-3 py-2"
                         />
                         <p className="text-xs text-muted-foreground">
-                          Your API key is stored locally and never uploaded without your explicit action
+                          Your API key is stored locally and never uploaded without your explicit
+                          action
                         </p>
                       </div>
                     </div>
@@ -128,9 +140,7 @@ export default function SettingsPage() {
               <Card>
                 <CardHeader>
                   <CardTitle>Sync Devices</CardTitle>
-                  <CardDescription>
-                    Manage devices synced to your account
-                  </CardDescription>
+                  <CardDescription>Manage devices synced to your account</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
@@ -157,9 +167,7 @@ export default function SettingsPage() {
               <Card>
                 <CardHeader>
                   <CardTitle>Sync Settings</CardTitle>
-                  <CardDescription>
-                    Configure synchronization behavior
-                  </CardDescription>
+                  <CardDescription>Configure synchronization behavior</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="flex items-center justify-between">
@@ -198,9 +206,7 @@ export default function SettingsPage() {
                       <Icon name="Plus" size={16} className="mr-2" />
                       Create Rule
                     </Button>
-                    <div className="text-sm text-muted-foreground">
-                      No rules configured yet
-                    </div>
+                    <div className="text-sm text-muted-foreground">No rules configured yet</div>
                   </div>
                 </CardContent>
               </Card>
@@ -210,9 +216,7 @@ export default function SettingsPage() {
               <Card>
                 <CardHeader>
                   <CardTitle>Privacy Settings</CardTitle>
-                  <CardDescription>
-                    Control what data is collected and shared
-                  </CardDescription>
+                  <CardDescription>Control what data is collected and shared</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="flex items-center justify-between">
@@ -256,9 +260,7 @@ export default function SettingsPage() {
               <Card>
                 <CardHeader>
                   <CardTitle>Data Management</CardTitle>
-                  <CardDescription>
-                    Manage your personal data
-                  </CardDescription>
+                  <CardDescription>Manage your personal data</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <Button variant="outline">
@@ -277,13 +279,11 @@ export default function SettingsPage() {
               <Card>
                 <CardHeader>
                   <CardTitle>Appearance</CardTitle>
-                  <CardDescription>
-                    Customize the look and feel
-                  </CardDescription>
+                  <CardDescription>Customize the look and feel</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
-                    <label className="text-sm font-medium">Theme</label>
+                    <div className="text-sm font-medium">Theme</div>
                     <div className="flex gap-2">
                       <Button
                         variant={theme === "light" ? "default" : "outline"}
@@ -311,9 +311,7 @@ export default function SettingsPage() {
               <Card>
                 <CardHeader>
                   <CardTitle>About</CardTitle>
-                  <CardDescription>
-                    Application information
-                  </CardDescription>
+                  <CardDescription>Application information</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-2 text-sm">
                   <div className="flex justify-between">
@@ -330,9 +328,7 @@ export default function SettingsPage() {
               <Card>
                 <CardHeader>
                   <CardTitle>Account</CardTitle>
-                  <CardDescription>
-                    Manage your account
-                  </CardDescription>
+                  <CardDescription>Manage your account</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <Button variant="outline" onClick={handleSignOut}>
@@ -347,4 +343,3 @@ export default function SettingsPage() {
     </div>
   );
 }
-

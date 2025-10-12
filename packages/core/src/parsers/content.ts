@@ -37,7 +37,10 @@ export function isTruncated(content: string, summary?: string): boolean {
 }
 
 export function extractExcerpt(content: string, maxLength = 200): string {
-  const text = content.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  const text = content
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 
   if (text.length <= maxLength) {
     return text;
@@ -58,4 +61,3 @@ export function estimateReadingTime(content: string): number {
   const wordsPerMinute = 200;
   return Math.ceil(words / wordsPerMinute);
 }
-

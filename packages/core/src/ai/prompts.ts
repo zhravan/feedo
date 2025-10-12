@@ -72,4 +72,3 @@ export function chunkContent(content: string, maxChunkSize = 4000): string[] {
 
   return chunks;
 }
-

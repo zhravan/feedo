@@ -1,6 +1,6 @@
 "use client";
 
-import { markArticleAsRead, toggleArticleStar, type LocalArticle } from "@/lib/dexie";
+import { type LocalArticle, markArticleAsRead, toggleArticleStar } from "@/lib/dexie";
 import { EmptyState, Icon } from "@feedo/ui";
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -56,11 +56,7 @@ function ArticleItem({ article }: { article: LocalArticle }) {
         <div className="flex gap-4">
           {article.imageUrl && (
             <div className="flex-shrink-0">
-              <img
-                src={article.imageUrl}
-                alt=""
-                className="h-20 w-20 rounded-lg object-cover"
-              />
+              <img src={article.imageUrl} alt="" className="h-20 w-20 rounded-lg object-cover" />
             </div>
           )}
           <div className="flex-1 min-w-0">
@@ -70,9 +66,7 @@ function ArticleItem({ article }: { article: LocalArticle }) {
               {article.title}
             </h3>
             {article.summary && (
-              <p className="mt-1 text-sm text-muted-foreground line-clamp-2">
-                {article.summary}
-              </p>
+              <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{article.summary}</p>
             )}
             <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
               {article.author && <span>{article.author}</span>}
@@ -109,4 +103,3 @@ function ArticleItem({ article }: { article: LocalArticle }) {
     </motion.div>
   );
 }
-
