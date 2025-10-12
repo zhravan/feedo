@@ -42,4 +42,3 @@ ${feeds
     return NextResponse.json({ error: "Export failed" }, { status: 500 });
   }
 }
-

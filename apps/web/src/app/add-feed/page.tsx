@@ -1,7 +1,20 @@
 "use client";
 
 import { addFeed } from "@/lib/dexie";
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Icon, Tabs, TabsContent, TabsList, TabsTrigger, Toolbar } from "@feedo/ui";
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Icon,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  Toolbar,
+} from "@feedo/ui";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -11,7 +24,11 @@ const POPULAR_FEEDS = [
   { title: "Vercel Blog", url: "https://vercel.com/atom", category: "Tech" },
   { title: "TechCrunch", url: "https://techcrunch.com/feed/", category: "News" },
   { title: "The Verge", url: "https://www.theverge.com/rss/index.xml", category: "Tech" },
-  { title: "Ars Technica", url: "https://feeds.arstechnica.com/arstechnica/index", category: "Tech" },
+  {
+    title: "Ars Technica",
+    url: "https://feeds.arstechnica.com/arstechnica/index",
+    category: "Tech",
+  },
 ];
 
 export default function AddFeedPage() {
@@ -233,10 +250,7 @@ export default function AddFeedPage() {
                         className="w-full"
                       />
                       {error && <p className="text-sm text-destructive">{error}</p>}
-                      <Button
-                        onClick={handleImportOPML}
-                        disabled={!opmlFile || isLoading}
-                      >
+                      <Button onClick={handleImportOPML} disabled={!opmlFile || isLoading}>
                         {isLoading ? "Importing..." : "Import OPML"}
                       </Button>
                     </div>
@@ -262,4 +276,3 @@ export default function AddFeedPage() {
     </div>
   );
 }
-

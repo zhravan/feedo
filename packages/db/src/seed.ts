@@ -88,7 +88,8 @@ async function main() {
       title: "Welcome to Hacker News",
       url: "https://news.ycombinator.com/item?id=1",
       author: "pg",
-      summary: "Welcome to Hacker News, a social news website focusing on computer science and entrepreneurship.",
+      summary:
+        "Welcome to Hacker News, a social news website focusing on computer science and entrepreneurship.",
       publishedAt: new Date("2024-01-15T10:00:00Z"),
     },
     {
@@ -97,7 +98,8 @@ async function main() {
       title: "GitHub Copilot Updates",
       url: "https://github.blog/sample-1",
       author: "GitHub Team",
-      summary: "Exciting new updates to GitHub Copilot including improved code suggestions and multi-language support.",
+      summary:
+        "Exciting new updates to GitHub Copilot including improved code suggestions and multi-language support.",
       publishedAt: new Date("2024-01-16T14:30:00Z"),
     },
     {
@@ -106,7 +108,8 @@ async function main() {
       title: "Next.js 15 Released",
       url: "https://vercel.com/blog/sample-1",
       author: "Vercel Team",
-      summary: "Next.js 15 brings performance improvements, better developer experience, and new features for building modern web applications.",
+      summary:
+        "Next.js 15 brings performance improvements, better developer experience, and new features for building modern web applications.",
       publishedAt: new Date("2024-01-17T09:00:00Z"),
       starred: true,
     },
@@ -136,10 +139,7 @@ async function main() {
           { field: "author_contains", value: "Vercel" },
         ],
       },
-      actionsJson: [
-        { action: "star" },
-        { action: "tag_add", value: "important" },
-      ],
+      actionsJson: [{ action: "star" }, { action: "tag_add", value: "important" }],
     },
   });
 
@@ -155,4 +155,3 @@ main()
   .finally(async () => {
     await prisma.$disconnect();
   });
-

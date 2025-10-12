@@ -47,4 +47,3 @@ export function isValidImageUrl(url: string): boolean {
     return false;
   }
 }
-

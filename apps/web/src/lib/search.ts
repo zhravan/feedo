@@ -1,5 +1,5 @@
 import MiniSearch from "minisearch";
-import { db, type LocalArticle } from "./dexie";
+import { type LocalArticle, db } from "./dexie";
 
 let searchIndex: MiniSearch<LocalArticle> | null = null;
 
@@ -21,7 +21,7 @@ export function getSearchIndex(): MiniSearch<LocalArticle> {
 export async function buildSearchIndex(): Promise<void> {
   const index = getSearchIndex();
   const articles = await db.articles.toArray();
-  
+
   const documentsToIndex = articles
     .filter((article) => !article.archived)
     .map((article) => ({
@@ -41,7 +41,7 @@ export async function buildSearchIndex(): Promise<void> {
 
 export async function addToSearchIndex(article: LocalArticle): Promise<void> {
   const index = getSearchIndex();
-  
+
   if (article.archived) {
     return;
   }
@@ -84,4 +84,3 @@ export function searchArticles(query: string, options?: { feedId?: string; limit
 export async function initializeSearch(): Promise<void> {
   await buildSearchIndex();
 }
-

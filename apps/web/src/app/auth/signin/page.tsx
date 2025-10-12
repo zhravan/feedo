@@ -52,9 +52,7 @@ export default function SignInPage() {
         <CardHeader className="text-center">
           <Icon name="Rss" size={48} className="mx-auto mb-4 text-primary" />
           <CardTitle>Sign in to Feedo</CardTitle>
-          <CardDescription>
-            Enter your email to receive a magic link for sign in
-          </CardDescription>
+          <CardDescription>Enter your email to receive a magic link for sign in</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -81,4 +79,3 @@ export default function SignInPage() {
     </div>
   );
 }
-

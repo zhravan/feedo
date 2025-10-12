@@ -1,4 +1,4 @@
-import { db, getSyncState, setSyncState, type LocalArticle } from "./dexie";
+import { type LocalArticle, db, getSyncState, setSyncState } from "./dexie";
 
 interface SyncResponse {
   folders: Array<{
@@ -137,4 +137,3 @@ export function startBackgroundSync(): void {
     });
   }
 }
-

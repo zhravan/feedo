@@ -17,8 +17,8 @@ export default function FeedPage({ params }: { params: { id: string } }) {
           <Skeleton className="h-6 w-48" />
         </Toolbar>
         <div className="flex-1 p-4 space-y-4">
-          {[...Array(5)].map((_, i) => (
-            <Skeleton key={i} className="h-24 w-full" />
+          {Array.from({ length: 5 }, (_, i) => (
+            <Skeleton key={`skeleton-${i}`} className="h-24 w-full" />
           ))}
         </div>
       </div>
@@ -34,10 +34,7 @@ export default function FeedPage({ params }: { params: { id: string } }) {
           </Link>
           <div className="flex items-center gap-2">
             {feed.color && (
-              <div
-                className="h-6 w-6 rounded"
-                style={{ backgroundColor: feed.color }}
-              />
+              <div className="h-6 w-6 rounded" style={{ backgroundColor: feed.color }} />
             )}
             <h1 className="text-lg font-semibold">{feed.title}</h1>
           </div>
@@ -53,4 +50,3 @@ export default function FeedPage({ params }: { params: { id: string } }) {
     </div>
   );
 }
-
