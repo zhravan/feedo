@@ -1,5 +1,5 @@
 import { performSync, startBackgroundSync } from "@/lib/sync";
-import { useState, useCallback, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 export function useSync() {
   const [isSyncing, setIsSyncing] = useState(false);
@@ -24,9 +24,12 @@ export function useSync() {
   useEffect(() => {
     startBackgroundSync();
 
-    const interval = setInterval(() => {
-      sync();
-    }, 5 * 60 * 1000);
+    const interval = setInterval(
+      () => {
+        sync();
+      },
+      5 * 60 * 1000
+    );
 
     return () => clearInterval(interval);
   }, [sync]);
@@ -38,4 +41,3 @@ export function useSync() {
     error,
   };
 }
-

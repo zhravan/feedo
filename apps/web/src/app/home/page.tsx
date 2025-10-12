@@ -36,11 +36,7 @@ export default function HomePage() {
             disabled={isSyncing}
             className="rounded-lg p-2 hover:bg-accent"
           >
-            <Icon
-              name="ArrowsClockwise"
-              size={20}
-              className={isSyncing ? "animate-spin" : ""}
-            />
+            <Icon name="ArrowsClockwise" size={20} className={isSyncing ? "animate-spin" : ""} />
           </button>
           <a href="/settings" className="rounded-lg p-2 hover:bg-accent">
             <Icon name="Gear" size={20} />
@@ -85,4 +81,3 @@ export default function HomePage() {
     </div>
   );
 }
-

@@ -15,4 +15,3 @@ export function Icon({ name, size = 24, weight = "regular", ...props }: IconProp
 
   return <IconComponent size={size} weight={weight} {...props} />;
 }
-

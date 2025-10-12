@@ -1,10 +1,4 @@
-import type {
-  Article,
-  Rule,
-  RuleAction,
-  RuleCondition,
-  RuleCriteria,
-} from "./types";
+import type { Article, Rule, RuleAction, RuleCondition, RuleCriteria } from "./types";
 
 export class RulesEngine {
   evaluateRule(rule: Rule, article: Article): boolean {
@@ -35,8 +29,7 @@ export class RulesEngine {
     switch (field) {
       case "title_contains":
         return (
-          typeof value === "string" &&
-          article.title.toLowerCase().includes(value.toLowerCase())
+          typeof value === "string" && article.title.toLowerCase().includes(value.toLowerCase())
         );
 
       case "title_regex":
@@ -63,15 +56,17 @@ export class RulesEngine {
           return false;
         }
 
-      case "keyword_in":
+      case "keyword_in": {
         const keywords = Array.isArray(value) ? value : [value];
         const titleLower = article.title.toLowerCase();
         return keywords.some((keyword) => titleLower.includes(keyword.toLowerCase()));
+      }
 
-      case "tag_in":
+      case "tag_in": {
         if (!article.tags) return false;
         const tags = Array.isArray(value) ? value : [value];
         return tags.some((tag) => article.tags?.includes(tag));
+      }
 
       case "published_after":
         if (!article.publishedAt || typeof value !== "string") return false;
@@ -140,4 +135,3 @@ export class RulesEngine {
 }
 
 export const rulesEngine = new RulesEngine();
-

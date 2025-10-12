@@ -20,12 +20,7 @@ export interface RuleCriteria {
   conditions: RuleCondition[];
 }
 
-export type RuleActionType =
-  | "star"
-  | "mark_read"
-  | "move_to_folder"
-  | "tag_add"
-  | "notify";
+export type RuleActionType = "star" | "mark_read" | "move_to_folder" | "tag_add" | "notify";
 
 export interface RuleAction {
   action: RuleActionType;
@@ -51,4 +46,3 @@ export interface Article {
   read: boolean;
   starred: boolean;
 }
-

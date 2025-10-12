@@ -27,4 +27,3 @@ export function Toast({ variant = "default", className, children, ...props }: To
     </div>
   );
 }
-

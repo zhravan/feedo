@@ -1,7 +1,7 @@
 "use client";
 
-import { markArticleAsRead, toggleArticleStar } from "@/lib/dexie";
 import { useArticle } from "@/hooks/use-articles";
+import { markArticleAsRead, toggleArticleStar } from "@/lib/dexie";
 import { Button, Icon, Skeleton, Toolbar } from "@feedo/ui";
 import DOMPurify from "dompurify";
 import Link from "next/link";
@@ -107,6 +107,7 @@ export default function ArticlePage({ params }: { params: { id: string } }) {
           )}
 
           {sanitizedHtml ? (
+            // biome-ignore lint/security/noDangerouslySetInnerHtml: Content is sanitized with DOMPurify
             <div
               className="prose prose-gray dark:prose-invert max-w-none"
               dangerouslySetInnerHTML={{ __html: sanitizedHtml }}
@@ -135,4 +136,3 @@ export default function ArticlePage({ params }: { params: { id: string } }) {
     </div>
   );
 }
-

@@ -13,9 +13,7 @@ export default function HomePage() {
         </p>
         <div className="flex gap-4 justify-center">
           <Link href="/home">
-            <Button size="lg">
-              Get Started
-            </Button>
+            <Button size="lg">Get Started</Button>
           </Link>
           <Link href="/add-feed">
             <Button size="lg" variant="outline">
@@ -27,4 +25,3 @@ export default function HomePage() {
     </div>
   );
 }
-

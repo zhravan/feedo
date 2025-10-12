@@ -1,6 +1,6 @@
-import { useState, useEffect, useCallback } from "react";
-import { searchArticles, initializeSearch } from "@/lib/search";
 import { db } from "@/lib/dexie";
+import { initializeSearch, searchArticles } from "@/lib/search";
+import { useCallback, useEffect, useState } from "react";
 
 interface SearchResult {
   id: string;
@@ -83,4 +83,3 @@ export function useArticleDetails(articleId: string) {
 
   return article;
 }
-

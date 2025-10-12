@@ -53,6 +53,13 @@ export interface TabsContentProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 export function TabsContent({ className, ...props }: TabsContentProps) {
-  return <div className={cn("mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2", className)} {...props} />;
+  return (
+    <div
+      className={cn(
+        "mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+        className
+      )}
+      {...props}
+    />
+  );
 }
-
