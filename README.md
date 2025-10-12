@@ -58,7 +58,7 @@ This is the easiest way to get started. Everything runs in Docker.
 # Go to https://github.com/yourusername/feedo and click "Fork"
 
 # 2. Clone your fork
-git clone https://github.com/YOUR_USERNAME/feedo.git
+git clone https://github.com/zhravan/feedo.git
 cd feedo
 
 # 3. Configure environment
@@ -92,7 +92,7 @@ For development with hot reload and faster iteration:
 # Go to https://github.com/yourusername/feedo and click "Fork"
 
 # 2. Clone your fork and install
-git clone https://github.com/YOUR_USERNAME/feedo.git
+git clone https://github.com/zhravan/feedo.git
 cd feedo
 pnpm install
 
